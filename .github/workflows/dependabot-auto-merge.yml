@@ -1,0 +1,62 @@
+# Turns on auto-merge for the Dependabot pull requests that only move GitHub
+# Actions, or development dependencies, to a new minor or patch version.
+# GitHub merges them (squash) once every check that the main ruleset requires
+# has passed. Everything else waits for a person: major versions, production
+# and indirect dependencies, and other ecosystems such as Docker.
+name: Dependabot auto-merge
+
+on: pull_request
+
+permissions: {}
+
+# One run at a time per pull request, so that the latest push decides.
+concurrency:
+  group: dependabot-auto-merge-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  auto-merge:
+    name: Dependabot auto-merge
+    # Dependabot's own pull requests, and not in forks of this repository.
+    if: github.event.pull_request.user.login == 'dependabot[bot]' && github.repository == 'carlosplanchon/nanosaas'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      # Workflows that Dependabot triggers get a read-only token unless they ask for more.
+      contents: write
+      pull-requests: write
+    steps:
+      - name: Read the update's metadata
+        id: metadata
+        # Fails if the pull request has a commit that does not come from Dependabot.
+        uses: dependabot/fetch-metadata@25dd0e34f4fe68f24cc83900b1fe3fe149efef98 # v3.1.0
+
+      - name: Check the update against the policy
+        id: policy
+        env:
+          UPDATES: ${{ steps.metadata.outputs.updated-dependencies-json }}
+        # Every dependency in the pull request has to qualify: the action's
+        # update-type and dependency-type outputs only give the highest one.
+        run: |
+          auto=$(jq '
+            length > 0 and all(.[];
+              (.updateType == "version-update:semver-minor" or .updateType == "version-update:semver-patch")
+              and (.packageEcosystem == "github_actions" or .dependencyType == "direct:development"))
+          ' <<< "$UPDATES")
+          echo "auto=$auto" >> "$GITHUB_OUTPUT"
+          echo "Auto-merge: $auto"
+
+      - name: Turn auto-merge on or off
+        # Also when a step above failed, which turns auto-merge off.
+        if: ${{ !cancelled() }}
+        env:
+          AUTO: ${{ steps.policy.outputs.auto }}
+          GH_TOKEN: ${{ github.token }}
+          PR_URL: ${{ github.event.pull_request.html_url }}
+        run: |
+          enabled=$(gh pr view "$PR_URL" --json autoMergeRequest --jq '.autoMergeRequest != null')
+          if [ "$AUTO" = true ] && [ "$enabled" = false ]; then
+            gh pr merge --auto --squash "$PR_URL"
+          elif [ "$AUTO" != true ] && [ "$enabled" = true ]; then
+            gh pr merge --disable-auto "$PR_URL"
+          fi

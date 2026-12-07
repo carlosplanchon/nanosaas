@@ -1,14 +1,27 @@
 # Weekly pull requests with the new versions of the dependencies, which are
 # pinned to exact ones: the Python packages of pyproject.toml, with uv.lock,
 # which pins the packages they need too, and the actions of the workflows.
-# The tests run on each pull request.
+# The tests run on each pull request. The ones for the actions and for the dev
+# group of pyproject.toml merge on their own once the tests pass, if they bring
+# a minor or patch version (.github/workflows/dependabot-auto-merge.yml).
+# New releases wait a week first, since a compromised release is usually caught
+# within days. Security updates don't wait.
 version: 2
 updates:
   - package-ecosystem: "uv"
     directory: "/"
     schedule:
       interval: "weekly"
+    cooldown:
+      default-days: 7
     groups:
+      # The dev group, apart from the rest so that the auto-merge workflow can take it.
+      dev-dependencies:
+        applies-to: version-updates
+        dependency-type: "development"
+        update-types:
+          - "minor"
+          - "patch"
       # Their minor and patch versions in one pull request, since some packages
       # move together, like FastAPI, Starlette and Pydantic. Each major version
       # gets a pull request of its own.
@@ -24,3 +37,5 @@ updates:
     directory: "/"
     schedule:
       interval: "weekly"
+    cooldown:
+      default-days: 7
