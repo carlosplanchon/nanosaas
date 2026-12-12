@@ -7,7 +7,7 @@ NanoSaaS is a lightweight microservice platform for managing and tracking comput
 [![CI](https://github.com/carlosplanchon/nanosaas/actions/workflows/tests.yml/badge.svg)](https://github.com/carlosplanchon/nanosaas/actions/workflows/tests.yml)
 [![Python versions](https://img.shields.io/python/required-version-toml?tomlFilePath=https://raw.githubusercontent.com/carlosplanchon/nanosaas/main/pyproject.toml)](https://github.com/carlosplanchon/nanosaas/blob/main/pyproject.toml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
-[![DeepWiki](https://deepwiki.com/badge.svg)](https://deepwiki.com/carlosplanchon/nanosaas)
+[![DeepWiki](https://img.shields.io/badge/Ask-DeepWiki-0394de.svg?labelColor=1e1b1b)](https://deepwiki.com/carlosplanchon/nanosaas)
 
 I built the first version in three days, with almost no prior knowledge of web design or frontend development. Since then I've kept working on it: credits can't be overspent by concurrent requests, a task runs in one worker at a time, runs again if that worker dies, and gives its credits back if it fails, API keys are stored hashed, and the database has migrations. Integration tests run it in CI with PostgreSQL, Redis and real workers. What it doesn't do yet is under [Known Limitations](#known-limitations).
 
