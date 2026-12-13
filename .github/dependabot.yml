@@ -1,4 +1,4 @@
-# Weekly pull requests with the new versions of the dependencies, which are
+# Monthly pull requests with the new versions of the dependencies, which are
 # pinned to exact ones: the Python packages of pyproject.toml, with uv.lock,
 # which pins the packages they need too, and the actions of the workflows.
 # The tests run on each pull request. The ones for the actions and for the dev
@@ -11,7 +11,7 @@ updates:
   - package-ecosystem: "uv"
     directory: "/"
     schedule:
-      interval: "weekly"
+      interval: "monthly"
     cooldown:
       default-days: 7
     groups:
@@ -36,6 +36,6 @@ updates:
   - package-ecosystem: "github-actions"
     directory: "/"
     schedule:
-      interval: "weekly"
+      interval: "monthly"
     cooldown:
       default-days: 7
