@@ -7,7 +7,7 @@ license = "MIT"
 # The oldest Python with tomllib.
 requires-python = ">=3.11"
 # Pinned: uv.lock pins the packages they need too, and Dependabot updates them
-# all every week (.github/dependabot.yml).
+# all every month (.github/dependabot.yml).
 dependencies = [
     "fastapi==0.165.2",
     "uvicorn==0.55.0",

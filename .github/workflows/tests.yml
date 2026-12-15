@@ -5,6 +5,12 @@ on:
     branches: [main]
   pull_request:
   workflow_dispatch:
+  # Also every Monday, so that main gets tested after the pull requests that
+  # merge on their own (dependabot-auto-merge.yml): GitHub merges them as
+  # github-actions, with the GITHUB_TOKEN, and pushes made with that token
+  # start no workflow.
+  schedule:
+    - cron: "53 6 * * 1"
 
 permissions:
   contents: read

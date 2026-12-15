@@ -37,7 +37,7 @@ I built the first version in three days, with almost no prior knowledge of web d
 
 ## Using NanoSaaS as a template
 
-To start a project of your own on NanoSaaS, click **Use this template**, at the top of this repository on GitHub: you get a repository of your own with its files, and its CI, which runs the tests on each push. Install it as the next section says, cloning your repository, and make it yours:
+To start a project of your own on NanoSaaS, click **Use this template**, at the top of this repository on GitHub: you get a repository of your own with its files, and its CI, which runs the tests on each push and every Monday. Install it as the next section says, cloning your repository, and make it yours:
 
 - Write your tasks in `taskiq_task.py`, instead of `divide` (see step 6 of Usage), with their tests.
 - Change the name where users see it: the titles of the pages in `web/templates/`, the logo, `web/static/nanosaas_logo.svg`, the title of `/docs` (`title` in `main_api.py`), the `User-Agent` of the webhooks (in `webhooks.py`), and the name of the account's export (in `main_api.py`). Some tests check them: change them there too. The internal names, like the prefixes of the keys in Redis, can stay.
@@ -328,7 +328,7 @@ uv run pytest
 
 They take a few minutes: the example task waits 5 seconds, and some tests wait for tasks to time out.
 
-GitHub Actions runs them with Python 3.11 and 3.15 on every push to `main` and on every pull request (`.github/workflows/tests.yml`). It also starts the app with Docker Compose, runs two tasks through the API, checks that a webhook to a private address isn't sent, and backs up and restores the database. Every week, Dependabot opens pull requests with the new versions of the Python packages, in `pyproject.toml` and `uv.lock`, and of the workflow's actions, which are pinned (`.github/dependabot.yml`), and the tests run on them. It doesn't watch Alpine.js, in `web/static/`: update it by hand, as step 7 of Usage says.
+GitHub Actions runs them with Python 3.11 and 3.15 on every push to `main`, on every pull request and every Monday (`.github/workflows/tests.yml`). It also starts the app with Docker Compose, runs two tasks through the API, checks that a webhook to a private address isn't sent, and backs up and restores the database. Every month, Dependabot opens pull requests with the new versions of the Python packages, in `pyproject.toml` and `uv.lock`, and of the workflow's actions, which are pinned (`.github/dependabot.yml`), and the tests run on them. It doesn't watch Alpine.js, in `web/static/`: update it by hand, as step 7 of Usage says.
 
 ---
 
