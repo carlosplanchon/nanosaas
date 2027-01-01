@@ -34,7 +34,7 @@ dependencies = [
 dev = [
     "pytest==9.2.0",
     # Starts PostgreSQL and Redis in Docker for the tests:
-    "testcontainers==4.15.0",
+    "testcontainers==4.16.0",
     # Checks the webhooks' signatures, as their receivers would:
     "standardwebhooks==1.4.2",
 ]
